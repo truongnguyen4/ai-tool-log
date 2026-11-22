@@ -31,6 +31,10 @@ qt_add_executable(ToolLogPro
     src/ui/widgets/searchablelistpopup.h
     src/ui/widgets/toggleswitch.cpp
     src/ui/widgets/toggleswitch.h
+    src/ui/widgets/processtimelineview.cpp
+    src/ui/widgets/processtimelineview.h
+    src/ui/widgets/processdetailspanel.cpp
+    src/ui/widgets/processdetailspanel.h
     src/ui/dialogs/settingsdialog.cpp
     src/ui/dialogs/settingsdialog.h
     src/ui/tooltips.h
@@ -61,6 +65,8 @@ qt_add_executable(ToolLogPro
     src/ui/controllers/configurationcontroller.h
     src/ui/controllers/logfiltercontroller.cpp
     src/ui/controllers/logfiltercontroller.h
+    src/ui/controllers/processtreecontroller.cpp
+    src/ui/controllers/processtreecontroller.h
     src/ui/themes/themesheets.cpp
     src/ui/themes/themesheets.h
 
@@ -102,6 +108,8 @@ qt_add_executable(ToolLogPro
     src/managers/jsonfileio.h
     src/managers/packageresolver.cpp
     src/managers/packageresolver.h
+    src/managers/processmonitor.cpp
+    src/managers/processmonitor.h
     src/managers/presetstore.h
     src/managers/sqlitepresetstore.cpp
     src/managers/sqlitepresetstore.h
@@ -124,6 +132,8 @@ qt_add_executable(ToolLogPro
     src/models/propertydefinitionmodel.h
     src/models/textsearchmodel.cpp
     src/models/textsearchmodel.h
+    src/models/processtreemodel.cpp
+    src/models/processtreemodel.h
     src/models/blinksweep.h
     
     # Converters
@@ -147,7 +157,13 @@ qt_add_executable(ToolLogPro
     src/converters/dumpsysservicelistconverter.h
     src/converters/devicedetailsconverter.cpp
     src/converters/devicedetailsconverter.h
-    
+    src/converters/processsnapshotparser.cpp
+    src/converters/processsnapshotparser.h
+    src/converters/processdetailsparser.cpp
+    src/converters/processdetailsparser.h
+    src/converters/processtreebuilder.cpp
+    src/converters/processtreebuilder.h
+
     # Filters
     src/filters/crashdetector.h
     src/filters/filterquery.cpp
@@ -156,6 +172,8 @@ qt_add_executable(ToolLogPro
     src/filters/logfilter.h
     src/filters/logquery.cpp
     src/filters/logquery.h
+    src/filters/processtreefilter.cpp
+    src/filters/processtreefilter.h
     src/filters/propertydefinitionquery.cpp
     src/filters/propertydefinitionquery.h
     src/filters/tablequery.cpp
@@ -169,6 +187,8 @@ qt_add_executable(ToolLogPro
     src/data/propertydefinition.cpp
     src/data/propertydefinition.h
     src/data/logentry.h
+    src/data/processinfo.h
+    src/data/processdetails.h
     src/data/settingentry.h
     src/data/propertyentry.h
     src/data/tableconfig.h
@@ -219,6 +239,7 @@ qt_add_resources(ToolLogPro "app_icons"
         src/resources/icons/activity.svg
         src/resources/icons/tab-logcat.svg
         src/resources/icons/tab-android.svg
+        src/resources/icons/tab-processes.svg
         src/resources/icons/tab-sdk.svg
         src/resources/icons/tab-devices.svg
 )

@@ -14,6 +14,7 @@
         <file>icons/activity.svg</file>
         <file>icons/tab-logcat.svg</file>
         <file>icons/tab-android.svg</file>
+        <file>icons/tab-processes.svg</file>
         <file>icons/tab-sdk.svg</file>
         <file>icons/tab-devices.svg</file>
     </qresource>

@@ -313,6 +313,8 @@ private:
     void onTableContextMenu(const QPoint &pos);
     /** Add "field:value" to the filter box, or "-field:value" when @p exclude. */
     void addQueryTerm(LogQuery::Field field, const QString &value, bool exclude);
+    /** Show the Logcat tab filtered by any of @p pids (from the Processes tab). */
+    void filterLogcatByPids(const QStringList &pids);
     void showCellContentDialog(const QString &content, QWidget *parent = nullptr);
     void onLogTableDoubleClicked(const QModelIndex &index);
     void onMarkLogTableClicked(const QModelIndex &index);
@@ -487,6 +489,9 @@ private:
     // Cradle Manager tab controller (forward-declared to keep header light)
     class CradleController *m_cradleController = nullptr;
     class DumpsysController *m_dumpsysController = nullptr;
+    /** The Processes tab: its page is made in setupMainNavigationTabs(). */
+    QWidget *m_processesPage = nullptr;
+    class ProcessTreeController *m_processTreeController = nullptr;
     class DevicesTabController *m_devicesTabController = nullptr;
     LogSplitController         *m_logSplitController   = nullptr;
 

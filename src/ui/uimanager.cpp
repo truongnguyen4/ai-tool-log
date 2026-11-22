@@ -10,6 +10,7 @@
 #include "dumpsyscontroller.h"
 #include "highlightdelegate.h"
 #include "logsplitcontroller.h"
+#include "processtreecontroller.h"
 #include "propertiesmodel.h"
 #include "propertydefinitionmodel.h"
 #include "settingsmodel.h"
@@ -262,6 +263,11 @@ void UiManager::initialize()
         m_ui, m_ui->statusbar,
         [this]() { return m_currentDeviceId; }, this);
     m_cradleController->setup();
+
+    m_processTreeController = new ProcessTreeController(m_processesPage, m_ui->statusbar, this);
+    m_processTreeController->setup();
+    connect(m_processTreeController, &ProcessTreeController::filterLogcatRequested,
+            this, &UiManager::filterLogcatByPids);
 
     setupTabAutoFetch();
     setupTooltips();

@@ -2,7 +2,7 @@
 
 A Qt 6 desktop tool for Android developers and testers: stream and analyse `adb logcat` / kernel logs, inspect and change device settings, run `dumpsys`, manage Datalogic SDK configuration properties and cradles, and control one or many devices from one window.
 
-The left sidebar has four tabs: **Logcat**, **Android**, **SDK** and **Devices**.
+The left sidebar has five tabs: **Logcat**, **Android**, **Processes**, **SDK** and **Devices**.
 
 ## Demo
 
@@ -36,6 +36,25 @@ The left sidebar has four tabs: **Logcat**, **Android**, **SDK** and **Devices**
 - **System properties table**: all `getprop` values, filterable and editable.
 - **Live monitor**: re-fetches a table every N ms and highlights values that change.
 - **Dumpsys**: run any service (with autocomplete) or one-click presets (`meminfo`, `battery`, `activity`, …); find in output with a results list; **Snapshot + Diff** to see what changed; save output; run any raw `adb` command.
+
+### Processes tab
+- **Process tree**: every process under its parent, from `init` (pid 1) down, with PID, init service, start time, restarts, crashes, state, user and SELinux label. Kernel threads (`kthreadd`, pid 2) are hidden unless ticked.
+- **Timeline**: the same processes as bars on a time-since-boot axis, in the order they started — the boot sequence at a glance. Dashed lines mark when init first started key services (logd, zygote, surfaceflinger, adbd, …) and the span before adbd is shaded; a restarted service shows a dashed lead from its first start to the running instance; crashes, ANRs, restarts and exits are marked on the row. `Boot` frames the boot, `All` the whole uptime; `Ctrl+wheel` zooms, `Shift+wheel` pans. Search, ⚠ Issues and the details pane work in both views.
+- **Boot order, even before adbd**: start times come from `/proc/<pid>/stat`, which keeps them for every running process — sort by **Started** to see the boot sequence. A line above the tree shows when init first started the key services (`ro.boottime.*`), e.g. `logd 1.75 s → zygote 4.93 s → … → adbd 6.59 s`.
+- **Restarts**: a new pid between two readings, init's `starting service` lines in the kernel log, app starts in logcat, and `ro.boottime.<service>` older than the running process (shown as `≥1` when the logs no longer say how often).
+- **Crashes**: Java and native crashes and ANRs from the logcat crash and events buffers and init's `exited` / `received signal` lines; crashed processes that are gone stay listed under **Not running**. Red = crashed, ANR, failed or waiting for init to restart it; amber = restarted.
+- **Refresh** (`F5`) reads the device again — after installing an app or killing a process; **Live** refreshes every 3 s and reports new crashes and restarts in the status bar, whichever tab is open.
+- **Search** by name, service, command line or PID — any PID the process had this boot, so a PID from an old log line still finds its process; `a | b` finds either, `Enter` jumps to the next match. **⚠ Issues** shows only processes that crashed or restarted.
+- **Details** of the selected process, in tabs below the tree. Crash, SELinux, Runtime, RAM and Threads are read from the device when the process is selected (`Read again` re-reads them; Refresh and Live do not):
+  - **Overview** — command line, parent, first and current start, every PID seen, and its history with boot and clock times.
+  - **Crash** — why it died: Java and native crash stacks from the crash buffer, its tombstones and ANR traces (this and earlier boots), identical crashes grouped (`Java crash ×52`), and for apps ActivityManager's exit records (`LOW_MEMORY`, `APP CRASH`, `FREEZER`, …). `Save tombstone / ANR trace…` copies the whole file.
+  - **SELinux** — its `avc: denied` lines from the kernel log and logcat, grouped by permission, target context and class, blocked ones first.
+  - **Runtime** — state and the kernel function it waits in, CPU now (half-second sample) and in total, memory, open files, OOM score, scheduling, cgroups, capabilities and the main thread's kernel stack.
+  - **RAM** — PSS (anon / file / shmem), USS, RSS and peak, swap, DMA-BUFs (graphics / camera buffers, not in PSS), its share of the device's RAM and memory pressure; the largest mappings by PSS (`showmap`, or `smaps` where there is none); Android's own breakdown (`dumpsys meminfo <pid>`: Java / native heap, code, graphics, objects); and a trend — every reading of the process (`Read again`) adds a point, so a leak shows as PSS that only grows.
+  - **Threads** — every thread with its CPU now, priority, policy and kernel wait; select one for its kernel stack. Threads in `D` state are red.
+- Right-click a process to filter the Logcat tab by its PIDs.
+- **Kill** (right-click, in the tree or the timeline): `adb shell killall <name>`, or **Force kill** with `-9`, after a confirmation that says how many processes share the name, who starts it again (init, ActivityManager, or nobody) and warns for core processes (system_server, zygote, surfaceflinger, adbd, …). A shell script is killed by its script name, not `sh`. Two seconds later the tree is read again and the status bar says whether the process is gone, came back with a new PID, or still runs.
+- Works best with `adb root` (the kernel log needs it) and read soon after boot, before the logs wrap; the status line says how far back they reach and warns when init lines were lost to printk rate limiting (`printk.devkmsg=on` keeps them).
 
 ### SDK tab (Datalogic devices)
 - **Configuration properties** (`cmd configuration_manager`): list every property with value, default, type and notes; filter by name/type/value; show only changed, staged, writable, read-only, needs-reboot or unavailable properties.

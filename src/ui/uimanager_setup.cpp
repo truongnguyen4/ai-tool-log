@@ -8,6 +8,7 @@
 #include "devicesmanager.h"
 #include "dumpsyscontroller.h"
 #include "highlightdelegate.h"
+#include "processtreecontroller.h"
 #include "propertiesmodel.h"
 #include "propertydefinitionmodel.h"
 #include "settingsmodel.h"
@@ -64,11 +65,21 @@ void UiManager::setupMainNavigationTabs()
         QString title;
     };
 
+    // The Processes page is built in code (ProcessTreeController), not in the
+    // .ui file; it sits right after Android.
+    if (!m_processesPage) {
+        m_processesPage = new QWidget;
+        const int androidIndex = tabs->indexOf(m_ui->tabConfiguration);
+        tabs->insertTab(androidIndex >= 0 ? androidIndex + 1 : tabs->count(),
+                        m_processesPage, QString());
+    }
+
     const QVector<MainTabSpec> specs = {
-        {m_ui->tabAdbLogcat,     QStringLiteral(":/icons/tab-logcat.svg"),  tr("Logcat")},
-        {m_ui->tabConfiguration, QStringLiteral(":/icons/tab-android.svg"), tr("Android")},
-        {m_ui->tabSDK,           QStringLiteral(":/icons/tab-sdk.svg"),     tr("SDK")},
-        {m_ui->tabDevices,       QStringLiteral(":/icons/tab-devices.svg"), tr("Devices")},
+        {m_ui->tabAdbLogcat,     QStringLiteral(":/icons/tab-logcat.svg"),    tr("Logcat")},
+        {m_ui->tabConfiguration, QStringLiteral(":/icons/tab-android.svg"),   tr("Android")},
+        {m_processesPage,        QStringLiteral(":/icons/tab-processes.svg"), tr("Processes")},
+        {m_ui->tabSDK,           QStringLiteral(":/icons/tab-sdk.svg"),       tr("SDK")},
+        {m_ui->tabDevices,       QStringLiteral(":/icons/tab-devices.svg"),   tr("Devices")},
     };
 
     for (const MainTabSpec &spec : specs) {
@@ -289,6 +300,8 @@ void UiManager::setupTabAutoFetch()
             AdbManager::instance().fetchProperties(m_currentDeviceId);
         } else if (tab == m_ui->tabSDK && !m_currentDeviceId.isEmpty()) {
             m_configurationController->refreshPropertyDefinitions();
+        } else if (tab == m_processesPage && m_processTreeController) {
+            m_processTreeController->activate();
         }
     });
 }

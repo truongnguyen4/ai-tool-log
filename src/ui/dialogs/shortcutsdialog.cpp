@@ -30,6 +30,14 @@ const Row kShortcuts[] = {
     // Dumpsys tab
     { "Enter",         "Run dumpsys / raw command" },
     { "Enter (search)","Find next match in dumpsys output" },
+
+    // Processes tab
+    { "F5",            "Read the process tree again" },
+    { "Enter (search)","Select the next matching process" },
+    { "Esc (search)",  "Clear the process search" },
+    { "Ctrl+C",        "Copy the selected process row" },
+    { "Ctrl+Wheel",    "Zoom the process timeline around the pointer" },
+    { "Shift+Wheel",   "Pan the process timeline" },
 };
 
 } // namespace

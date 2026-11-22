@@ -165,6 +165,24 @@ void UiManager::addQueryTerm(LogQuery::Field field, const QString &value, bool e
     flashStatus(tr("Filter: %1").arg(edit.text));
 }
 
+void UiManager::filterLogcatByPids(const QStringList &pids)
+{
+    // One pid per line, so the terms join the pid condition with OR.
+    QString query = m_ui->txtLogQuery->text();
+    for (const QString &pid : pids) {
+        const LogQuery::Edit edit = LogQuery::includeTerm(query, LogQuery::Field::Pid, pid);
+        if (edit.kind != LogQuery::Edit::Kind::Unchanged)
+            query = edit.text;
+    }
+    m_ui->tabWidget->setCurrentWidget(m_ui->tabAdbLogcat);
+    if (query != m_ui->txtLogQuery->text()) {
+        m_ui->txtLogQuery->setText(query);
+        onFilterChanged();
+    }
+    // After the filter pass, which rewrites the status bar.
+    flashStatus(tr("Filter: %1").arg(query));
+}
+
 void UiManager::onLogTableDoubleClicked(const QModelIndex &index)
 {
     // Route by the table that fired the click, NOT the active pane, so the

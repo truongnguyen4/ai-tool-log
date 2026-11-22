@@ -11,6 +11,7 @@
 #include "configurationcontroller.h"
 #include "dumpsyscontroller.h"
 #include "packageresolver.h"
+#include "processtreecontroller.h"
 #include "tooltips.h"
 #include "components/components.h"
 
@@ -300,6 +301,8 @@ void UiManager::setActiveDevice(const QString &deviceId)
     m_currentDeviceId = deviceId;
     AdbManager::instance().setCurrentDeviceId(deviceId);
     m_packageResolver->setDevice(deviceId);
+    if (m_processTreeController)
+        m_processTreeController->setDevice(deviceId);
 
     if (deviceId.isEmpty()) {
         // Drop device-specific data so no stale values are shown as current.

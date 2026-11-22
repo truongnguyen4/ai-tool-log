@@ -55,6 +55,7 @@ struct ColorScheme::Resolved {
     QColor accent;
     QColor success;
     QColor danger;
+    QColor warning;
     QColor border;
     QColor rowSelected;
     QColor panel;
@@ -83,6 +84,7 @@ struct ColorScheme::Resolved {
         accent      = QColor(palette.accent);
         success     = QColor(palette.success);
         danger      = QColor(palette.danger);
+        warning     = QColor(palette.warning);
         border      = QColor(palette.border);
         rowSelected = QColor(palette.rowSelected);
         panel       = QColor(palette.panelBackground);
@@ -183,6 +185,7 @@ QColor ColorScheme::mutedText()             const { return resolved().mutedText;
 QColor ColorScheme::accent()                const { return resolved().accent; }
 QColor ColorScheme::success()               const { return resolved().success; }
 QColor ColorScheme::danger()                const { return resolved().danger; }
+QColor ColorScheme::warning()               const { return resolved().warning; }
 QColor ColorScheme::border()                const { return resolved().border; }
 QColor ColorScheme::rowSelectedBackground() const { return resolved().rowSelected; }
 QColor ColorScheme::panelBackground()       const { return resolved().panel; }

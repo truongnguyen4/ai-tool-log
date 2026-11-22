@@ -1041,6 +1041,103 @@ QPushButton#btnDumpsysResults:checked {
     background-color: %20; color: %21; border-color: %7;
 }
 
+/* ─── Processes tab ─── */
+QWidget#processesToolbar {
+    background-color: %16;
+    border: 1px solid %12;
+    border-radius: 8px;
+}
+QLabel#lblProcessesTitle {
+    color: %13;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+QLabel#lblProcessSummary { color: %13; font-size: 11px; padding: 0 2px; }
+QLabel#lblProcessMatches, QLabel#lblProcessBoot, QLabel#lblProcessCoverage {
+    color: %17; font-size: 11px; padding: 0 2px;
+}
+QLabel#lblProcessCoverage[state="warning"] { color: %23; }
+QPushButton#btnProcessesLive:checked, QPushButton#btnProcessesIssues:checked,
+QPushButton#btnProcessesTree:checked, QPushButton#btnProcessesTimeline:checked {
+    background-color: %20; color: %21; border-color: %7;
+}
+QAbstractScrollArea#processTimelineView {
+    background-color: %11;
+    border: 1px solid %12;
+    border-radius: 8px;
+}
+QTreeView#processTreeView {
+    background-color: %11;
+    alternate-background-color: %16;
+    color: %13;
+    border: 1px solid %12;
+    border-radius: 8px;
+    padding: 0;
+    selection-background-color: %20;
+    selection-color: %21;
+}
+QTreeView#processTreeView::item {
+    padding: 2px 4px;
+    border: none;
+    border-radius: 0;
+}
+QTreeView#processTreeView::item:hover:!selected { background-color: %14; }
+QTreeView#processTreeView::item:selected { background-color: %20; color: %21; }
+QPlainTextEdit#processDetailsView {
+    background-color: %11;
+    color: %13;
+    border: 1px solid %12;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: "JetBrains Mono","Fira Code","Cascadia Code","Menlo",monospace;
+    font-size: 12px;
+    selection-background-color: %20;
+    selection-color: %21;
+}
+QPlainTextEdit#processDetailsView:focus { border-color: %7; }
+QSplitter#splitterProcesses::handle:vertical { height: 6px; background-color: transparent; }
+QSplitter#splitterProcesses::handle:hover { background-color: %7; }
+QSplitter#splitterProcessThreads::handle:horizontal { width: 6px; background-color: transparent; }
+QSplitter#splitterProcessThreads::handle:hover { background-color: %7; }
+QTabWidget#processDetailsTabs::pane { border: none; background-color: transparent; }
+/* The navigation rail's "QTabWidget#tabWidget QTabBar::tab" (52 px square,
+   right border) reaches every tab bar inside it: undo it here. */
+QTabWidget#processDetailsTabs QTabBar { background-color: transparent; }
+QTabWidget#processDetailsTabs QTabBar::tab {
+    background-color: transparent;
+    color: %17;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 14px;
+    margin: 0;
+    min-width: 0; max-width: 16777215;
+    min-height: 0; max-height: 16777215;
+    font-weight: 600;
+}
+QTabWidget#processDetailsTabs QTabBar::tab:hover:!selected {
+    color: %13; background-color: %14; border: none; border-bottom: 2px solid transparent;
+}
+QTabWidget#processDetailsTabs QTabBar::tab:selected {
+    color: %13; background-color: transparent; border: none; border-bottom: 2px solid %7;
+}
+QTabWidget#processDetailsTabs QTabBar::tab:!selected:!hover { background-color: transparent; }
+QLabel#lblProcessDetailsNote { color: %17; font-size: 11px; }
+QTreeWidget#processThreadsView {
+    background-color: %11;
+    alternate-background-color: %16;
+    color: %13;
+    border: 1px solid %12;
+    border-radius: 8px;
+    padding: 0;
+    selection-background-color: %20;
+    selection-color: %21;
+}
+QTreeWidget#processThreadsView::item { padding: 1px 4px; border: none; border-radius: 0; }
+QTreeWidget#processThreadsView::item:hover:!selected { background-color: %14; }
+QTreeWidget#processThreadsView::item:selected { background-color: %20; color: %21; }
+
 /* ─── Cradle tab — modern panel layout ─── */
 QGroupBox#grpCradleInfo, QGroupBox#grpCradleFirmware,
 QGroupBox#grpCradleSchedule, QGroupBox#grpCradleOutput {
@@ -1413,7 +1510,8 @@ QTableView#tableLogB, QTableView#tableMarkLogB,
 QPlainTextEdit#txtDumpsysCmdResult, QPlainTextEdit#txtDumpsysResult,
 QPlainTextEdit#txtCradleOutput, QPlainTextEdit#cellContentView,
 QTextEdit#flashOutputView, QTextEdit#devJsonView,
-QTreeView#dumpsysResultsView {
+QTreeView#dumpsysResultsView, QPlainTextEdit#processDetailsView,
+QTreeWidget#processThreadsView {
     font-family: "%1"; font-size: %2;
 }
 /* Header labels are table chrome, not content: they keep the interface font. */

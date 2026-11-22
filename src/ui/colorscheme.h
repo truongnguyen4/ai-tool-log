@@ -54,6 +54,7 @@ public:
     QColor accent() const;
     QColor success() const;
     QColor danger() const;
+    QColor warning() const;
     QColor border() const;
     QColor rowSelectedBackground() const;
     QColor panelBackground() const;
