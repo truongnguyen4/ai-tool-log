@@ -118,6 +118,7 @@ void DevicesTabController::refreshDevicesTab()
         devListVLayout->addWidget(placeholder);
         devListVLayout->addStretch();
         updateDeviceDetails({});
+        refreshCommandTargets();
         return;
     }
 
@@ -204,6 +205,8 @@ void DevicesTabController::refreshCheckedDevicesList()
     const QString colGreen  = ColorScheme::toHex(cs.success());
     const QString colBorder = ColorScheme::toHex(cs.border());
     const QString colAccent = ColorScheme::toHex(cs.accent());
+
+    refreshCommandTargets();
 
     QVBoxLayout *listLayout = uim->m_ui->devDeviceListVLayout;
     while (listLayout->count() > 0) {

@@ -3,11 +3,19 @@
 #pragma once
 
 #include "uimanager.h"
+#include <QJsonObject>
 #include <QObject>
 #include <QStringList>
+#include <QVector>
 
+class QCheckBox;
+class QLabel;
+class QLineEdit;
 class QWidget;
+class MultiDeviceCommandPanel;
+class ToggleSwitch;
 struct DeviceDetails;
+namespace DeviceConfigSpec { struct Item; }
 
 class DevicesTabController : public QObject
 {
@@ -22,6 +30,10 @@ public:
     // Wires the Configuration sub-tab (toggles, JSON, presets, deploy). Called
     // from setup().
     void setupConfigTab();
+
+    // Adds the "Run Command" page (one command on every ticked device).
+    // Called from setup().
+    void setupCommandTab();
 
     // Wraps the dashboard sections (sysinfo, stats, wifi, firmware, quick
     // actions, configuration) into styled QFrame cards. Called once from
@@ -51,5 +63,36 @@ private:
     // script presence) and warns the user via QMessageBox on failure.
     void runFlashFirmware();
 
+    // ── Configuration card ───────────────────────────────────────────────────
+    // Every setting row carries an "include" tick. Only ticked settings go
+    // into the JSON view, Deploy, Export and presets; changing a setting ticks
+    // it. Unticked settings are never written, so a deploy cannot overwrite
+    // what the user did not choose.
+    struct ConfigRow {
+        const DeviceConfigSpec::Item *item = nullptr;
+        QCheckBox    *include = nullptr;
+        ToggleSwitch *toggle  = nullptr;   ///< on/off settings
+        QLineEdit    *edit    = nullptr;   ///< text settings (locale)
+    };
+
+    /** The ticked settings, as the JSON that is shown, deployed and saved. */
+    QJsonObject buildConfigJson() const;
+    /** Show @p config: its settings get its values and are ticked, all others are unticked. */
+    void applyConfigJson(const QJsonObject &config);
+    void setAllConfigIncluded(bool included);
+    /** Refresh the JSON view, the selection summary and the Deploy label. */
+    void updateConfigView();
+    /** Confirm, then write the ticked settings to every ticked device. */
+    void deployConfig();
+
+    // ── Run Command page ─────────────────────────────────────────────────────
+    /** Hand the ticked online devices to the Run Command page. */
+    void refreshCommandTargets();
+
     UiManager *m_owner = nullptr;
+
+    QVector<ConfigRow>       m_configRows;
+    bool                     m_applyingConfig = false;   ///< values set by code, not the user
+    QLabel                  *m_configSelectionLabel = nullptr;
+    MultiDeviceCommandPanel *m_commandPanel = nullptr;
 };

@@ -958,7 +958,8 @@ QLabel#lblDumpsysService, QLabel#lblDumpsysFind, QLabel#lblDumpsysCommand {
     padding: 2px 4px 2px 0;
 }
 
-QLineEdit#txtDumpsysService, QLineEdit#txtDumpsysSearch, QLineEdit#txtDumpsysCommand {
+QLineEdit#txtDumpsysService, QLineEdit#txtDumpsysSearch, QLineEdit#txtDumpsysCommand,
+QLineEdit#devCmdInput {
     background-color: %11;
     color: %13;
     border: 1px solid %12;
@@ -970,9 +971,9 @@ QLineEdit#txtDumpsysService, QLineEdit#txtDumpsysSearch, QLineEdit#txtDumpsysCom
     font-size: 12px;
 }
 QLineEdit#txtDumpsysService:hover, QLineEdit#txtDumpsysSearch:hover,
-QLineEdit#txtDumpsysCommand:hover { border-color: %15; }
+QLineEdit#txtDumpsysCommand:hover, QLineEdit#devCmdInput:hover { border-color: %15; }
 QLineEdit#txtDumpsysService:focus, QLineEdit#txtDumpsysSearch:focus,
-QLineEdit#txtDumpsysCommand:focus { border-color: %7; }
+QLineEdit#txtDumpsysCommand:focus, QLineEdit#devCmdInput:focus { border-color: %7; }
 
 QPlainTextEdit#txtDumpsysCmdResult, QPlainTextEdit#txtDumpsysResult {
     background-color: %11;
@@ -1328,7 +1329,7 @@ QScrollArea#devDashScrollArea QScrollBar::sub-line:vertical { height: 0; }
     color: %17; background: transparent; border: none;
 }
 #devQaTitle, #devSiTitle, #devConfigTitle, #devDeviceListTitle,
-#devFirmwareTitle, #devFirmwareIcon {
+#devFirmwareTitle, #devFirmwareIcon, #devCmdTitle {
     color: %13; font-weight: 700; letter-spacing: 1.2px;
     background: transparent; border: none; text-transform: uppercase;
     font-size: 12px;
@@ -1400,6 +1401,36 @@ QTextEdit#devJsonView {
     font-size: 12px; padding: 6px;
     selection-background-color: %20; selection-color: %21;
 }
+
+/* Which settings Deploy writes (ticks + summary) */
+QLabel#devConfigSelection { color: %17; font-size: 11px; }
+
+/* Run Command page (its command box shares the Dumpsys command box rule) */
+/* The variant rules outrank QPushButton:disabled: say "not now" here, as
+   Deploy does, so an idle Stop does not look clickable. */
+QPushButton#devCmdRun:disabled, QPushButton#devCmdStop:disabled {
+    background-color: %16; color: %17; border: 1px solid %12;
+}
+QLabel#devCmdMessage { color: %17; font-size: 11px; }
+QLabel#devCmdMessage[state="error"] { color: %18; }
+QPlainTextEdit#devCmdOutput {
+    background-color: %11; color: %13;
+    border: 1px solid %12; border-radius: 8px; padding: 8px;
+    font-family: "JetBrains Mono","Fira Code","Cascadia Code","Menlo",monospace;
+    font-size: 12px;
+    selection-background-color: %20; selection-color: %21;
+}
+QPlainTextEdit#devCmdOutput:focus { border-color: %7; }
+QTreeWidget#devCmdResults {
+    background-color: %11; alternate-background-color: %16; color: %13;
+    border: 1px solid %12; border-radius: 8px; padding: 0;
+    selection-background-color: %20; selection-color: %21;
+}
+QTreeWidget#devCmdResults::item { padding: 3px 4px; border: none; border-radius: 0; }
+QTreeWidget#devCmdResults::item:hover:!selected { background-color: %14; }
+QTreeWidget#devCmdResults::item:selected { background-color: %20; color: %21; }
+QSplitter#devCmdSplitter::handle:horizontal { width: 6px; background-color: transparent; }
+QSplitter#devCmdSplitter::handle:hover { background-color: %7; }
 
 /* Toggle / switch rows */
 #devStayAwakeRow, #devAllowMockRow, #devVerifyAdbRow,
@@ -1511,7 +1542,7 @@ QPlainTextEdit#txtDumpsysCmdResult, QPlainTextEdit#txtDumpsysResult,
 QPlainTextEdit#txtCradleOutput, QPlainTextEdit#cellContentView,
 QTextEdit#flashOutputView, QTextEdit#devJsonView,
 QTreeView#dumpsysResultsView, QPlainTextEdit#processDetailsView,
-QTreeWidget#processThreadsView {
+QTreeWidget#processThreadsView, QPlainTextEdit#devCmdOutput {
     font-family: "%1"; font-size: %2;
 }
 /* Header labels are table chrome, not content: they keep the interface font. */

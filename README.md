@@ -68,6 +68,9 @@ The left sidebar has five tabs: **Logcat**, **Android**, **Processes**, **SDK** 
 - **Quick actions**: reboot (normal / bootloader / fastboot / sideload), volume, power key, ADB root/unroot, ADB over Wi-Fi.
 - **Wi-Fi connect** and **firmware flashing** (runs the firmware folder's `download.sh`) on all selected devices.
 - **Device configuration**: toggle settings (stay awake, Wi-Fi, Bluetooth, airplane mode, NFC, dark mode, animations, show touches, …), preview as JSON, then **Deploy** to the selected devices. Export/import JSON and save/load presets.
+  - Only **ticked** settings are written: each setting has a tick box, and changing a setting ticks it. Settings that are not ticked are left as they are on the device, so deploying just *Stay Awake* changes nothing else. Deploy first lists what it will write and to which devices.
+  - Export and presets keep only the ticked settings; importing a file or loading a preset ticks exactly the settings it contains. `Select all` / `Clear` tick or untick everything.
+- **Run Command**: run one command on every ticked device at once. A plain command runs in the device shell (`getprop ro.build.fingerprint`, `dumpsys battery | grep level`); a line starting with `adb` runs as an adb command (`adb install -r app.apk`, `adb root`, `adb pull /data/x.log C:/logs/x_{serial}.log` — `{serial}` becomes each device's serial). Each device shows its result, exit code and time; the output is grouped by device, or shows one device alone when picked in the list. **Stop**, an optional timeout and **Save output…** are there too; `↑` / `↓` in the command box bring back earlier commands, as in a terminal.
 
 ## Requirements
 

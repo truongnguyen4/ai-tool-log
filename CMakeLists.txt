@@ -35,6 +35,8 @@ qt_add_executable(ToolLogPro
     src/ui/widgets/processtimelineview.h
     src/ui/widgets/processdetailspanel.cpp
     src/ui/widgets/processdetailspanel.h
+    src/ui/widgets/multidevicecommandpanel.cpp
+    src/ui/widgets/multidevicecommandpanel.h
     src/ui/dialogs/settingsdialog.cpp
     src/ui/dialogs/settingsdialog.h
     src/ui/tooltips.h
@@ -100,6 +102,10 @@ qt_add_executable(ToolLogPro
     src/managers/adbexecutor.h
     src/managers/devicesmanager.cpp
     src/managers/devicesmanager.h
+    src/managers/deviceconfigspec.cpp
+    src/managers/deviceconfigspec.h
+    src/managers/multidevicecommand.cpp
+    src/managers/multidevicecommand.h
     src/managers/filemanager.cpp
     src/managers/filemanager.h
     src/managers/historymanager.cpp

@@ -4,8 +4,10 @@
 #include "ui_mainwindow.h"
 #include "devicesmanager.h"
 #include "adbcommand.h"
+#include "adbmanager.h"
 #include "colorscheme.h"
 #include "components/components.h"
+#include "multidevicecommandpanel.h"
 
 #include <QDialog>
 #include <QDir>
@@ -321,6 +323,7 @@ void DevicesTabController::setup()
             [this]{ runOnSelected(&AdbCommand::powerKey); });
 
     setupConfigTab();
+    setupCommandTab();
     polishDashboardCards();
     refreshDevicesTab();
 
@@ -348,6 +351,37 @@ void DevicesTabController::setup()
     };
     configureInnerTabBar(uim->m_ui->devInnerTabWidget);
     configureInnerTabBar(uim->m_ui->devConfigTabWidget);
+}
+
+void DevicesTabController::setupCommandTab()
+{
+    QTabWidget *tabs = m_owner->m_ui->devInnerTabWidget;
+    m_commandPanel = new MultiDeviceCommandPanel(
+        [] { return AdbManager::instance().getAdbPath(); }, tabs);
+    m_commandPanel->setObjectName(QStringLiteral("devPageRunCommand"));
+    // Right after the Dashboard: the device list on the left stays visible,
+    // so the ticks pick the devices here as they do for the quick actions.
+    const int index = tabs->insertTab(1, m_commandPanel, tr("Run Command"));
+    tabs->setTabToolTip(index, tr("Run one adb / shell command on every ticked device at once"));
+    refreshCommandTargets();
+}
+
+void DevicesTabController::refreshCommandTargets()
+{
+    if (!m_commandPanel)
+        return;
+    // Ticked devices in adb's order; the same rule as the quick actions.
+    QVector<MultiDeviceCommandPanel::Target> targets;
+    int offline = 0;
+    for (const AdbDevice &device : DevicesManager::instance().connectedDevices()) {
+        if (!m_owner->m_checkedDevices.contains(device.id))
+            continue;
+        if (device.isOnline)
+            targets.append({device.id, device.name});
+        else
+            ++offline;
+    }
+    m_commandPanel->setTargets(targets, offline);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
